@@ -24,6 +24,30 @@
           "value": "由前 17 项计数出发，该递推式可以求出任意更长的四行条带的计数，省去逐一枚举该条带的所有着色。"
         }
       },
+      "review": {
+        "boundary_cases": "The source has no bonds along a single column or across the ends. The first recurrence instance n = 18 uses indices 17 through 9. Lean totalizes count at zero without using that value in the recurrence.",
+        "correspondence": {
+          "conclusion": "The Lean equality in ℤ has coefficients 27, -288, 1557, -4644, 8073, -8343, 5022, -1620, 216 on the same count at consecutive lags 1 through 9.",
+          "correspondence": "A bijection n = t + 18 identifies the original integer range with the Lean natural parameter. Both translations and frozen README use the exact same definitions and coefficients, as checked against Target.lean and the fixed declaration.",
+          "definitions": "The frozen count enumerates functions Fin 4 × Fin n → Fin 3. Seven row pairs on adjacent columns and an empty within-column set specify the HA graph. Canonical uses row-major rank i*n+j.",
+          "hypotheses": "Exactly two monochromatic bonds and ordered first appearances of all used colours define the accepted arrays. The recurrence is required for integers n ≥ 18. No extra restriction is present.",
+          "reviewer": "site-review-3tCNm1eADyPiKM_nb2b2xzBAL497Z7aBg_qQCNLu2y8",
+          "scope": "This covers the complete empirical recurrence in A229697 for four rows and two defects. The archive identifies other widths, defect budgets, minimality and infinite-volume questions separately.",
+          "source_statement": "OEIS A229697 NAME (archived HTML line 131), OFFSET (lines 181–184), and FORMULA (lines 238–241) together define the counted arrays and assert the empirical order-nine recurrence for n > 17."
+        },
+        "dependencies": "The target uses Mathlib finite sets, finite functions, lists, lifted linear order and integer arithmetic. Its statement has no dependency on the solution. The fixed proof uses the upstream a definition and result theorem.",
+        "domains": "The cells have four rows and n columns, colours in Fin 3, and a natural cardinality. The equality is interpreted over integers. The source sequence starts at positive n.",
+        "evidence": {
+          "audit_sha256": "72e49f59c920d9e6d0bb5465a53ec58b01c04a1a3efafc7e5ae56a21acd2a5c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e0c4a0fd006ac591197ba19249be133c35c13a13766ee21e6010b0a365fcc1a"
+        },
+        "nonvacuity": "The source lists seven n = 3 examples whose HA defects total two and whose first appearances are 0,1,2. The recurrence domain includes t = 0 as well as every later natural.",
+        "preparer": "site-publication-068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
+        "reviewer": "site-review-3tCNm1eADyPiKM_nb2b2xzBAL497Z7aBg_qQCNLu2y8",
+        "source_sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06",
+        "target_digest": "ab3412391545a81503542cb85352fd9a5c171f6c2a4649432b43dfb9e8d6316c"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
         "sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab3412391545a81503542cb85352fd9a5c171f6c2a4649432b43dfb9e8d6316c"
     }
   }
