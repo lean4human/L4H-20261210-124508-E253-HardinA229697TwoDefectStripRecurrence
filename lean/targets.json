@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124508-E253-HardinA229697TwoDefectStripRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with colours in $\\{0,1,2\\}$, exactly two defects on the specified bonds, and the row-major first-appearance rule below. Prove that the empirical recurrence in OEIS A229697 holds over $\\mathbb{Z}$ for every integer $n\\ge18$.\n\n$$\n\\begin{aligned}\na(n)={}&27a(n-1)-288a(n-2)+1557a(n-3)\\\\\n&-4644a(n-4)+8073a(n-5)-8343a(n-6)\\\\\n&+5022a(n-7)-1620a(n-8)+216a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin’s recurrence for four-row three-colour strips with two defects (OEIS A229697)",
+          "value": "From the first 17 counts, the recurrence determines the count for every longer strip of four rows without enumerating all colourings of that strip."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $4\\times n$ 数组的个数。格子颜色取自 $\\{0,1,2\\}$，指定键中恰有两处缺陷，并且颜色按下述逐行次序首次出现。证明 OEIS A229697 所列的经验递推式对每个整数 $n\\ge18$ 都在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&27a(n-1)-288a(n-2)+1557a(n-3)\\\\\n&-4644a(n-4)+8073a(n-5)-8343a(n-6)\\\\\n&+5022a(n-7)-1620a(n-8)+216a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin 的四行三色条带两缺陷递推式（OEIS A229697）",
+          "value": "由前 17 项计数出发，该递推式可以求出任意更长的四行条带的计数，省去逐一枚举该条带的所有着色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229697, FORMULA, the single line beginning “Empirical” and ending “for n > 17.” The sequence is defined in NAME and starts at index 1 (OFFSET).",
+        "path": "README.md",
+        "prior_credit": "OEIS credits the entry to R. H. Hardin and labels the recurrence empirical. The TrureTuring team proved it for the literal row-major count and every n ≥ 18 in D5.S3.StatisticalMechanics.Potts.StripDefectsTwo.HardinA229697Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
+        "sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06"
+      },
+      "state": "preparing",
+      "target_digest": "ab3412391545a81503542cb85352fd9a5c171f6c2a4649432b43dfb9e8d6316c"
+    }
+  }
 }
