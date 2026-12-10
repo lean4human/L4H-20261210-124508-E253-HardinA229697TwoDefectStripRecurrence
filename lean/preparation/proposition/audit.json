@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS OFFSET starts at 1. Lean also defines a total count at n = 0, but all recurrence indices are at least 9, so that extension is immaterial.",
+      "clause": "array-domain",
+      "conclusion": "The natural-valued function Hardin229697.count returns the cardinality of precisely the arrays meeting both the defect and canonical filters.",
+      "definitions": "Fin 4 × Fin n → Fin 3 represents the four rows, n columns, and colour set 0, 1, 2. The filtered finite universe counts arrays.",
+      "dependencies": "The finite function universe and Finset.card are standard Mathlib objects. The remaining filters are specified in the subsequent clauses.",
+      "hypotheses": "The array is rectangular with exactly four rows. No injectivity, surjectivity, or periodic boundary condition is assumed.",
+      "nonvacuity": "The source EXAMPLE lists seven admissible arrays at n = 3, and its displayed data give positive counts from n = 2 through 17. The universal target has instance t = 0.",
+      "quantifiers": "The source defines the sequence at each positive integer n, with every cell assigned one of three permitted colours.",
+      "scope_and_credit": "OEIS A229697 NAME and OFFSET supply the four-row colour count, and AUTHOR credits R. H. Hardin on 27 September 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last column there is no successor edge. At the last row no further antidiagonal begins downward. At n = 1 there are no bonds.",
+      "clause": "bond-geometry",
+      "conclusion": "The seven distinct row pairs enumerate all source HA bonds once. The empty withinColumn set excludes vertical edges.",
+      "definitions": "The pair lists the left-column row followed by the right-column row. Thus (i+1,i) denotes the antidiagonal edge from (i+1,j) to (i,j+1).",
+      "dependencies": "The recursive tailDefects traverses consecutive columns; bondDefects filters the finite row-pair set. The archival Problem paragraph confirms the same orientation.",
+      "hypotheses": "Fin 4 bounds rows, and the column list built with List.ofFn contains n columns. Only neighbouring list entries contribute cross-column edges.",
+      "nonvacuity": "The seven archived n = 3 examples yield two equal-colour bonds each with this geometry. In example 3 the opposite diagonal would give only one defect.",
+      "quantifiers": "For every consecutive column pair j,j+1, there are four horizontal bonds and three antidiagonal bonds with i ranging from zero through two.",
+      "scope_and_credit": "This is the horizontal and antidiagonal graph in Hardin A229697 NAME and EXAMPLE, with free staircase ends as documented in the fixed problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An array at n = 1 has defect count zero and fails the filter, agreeing with the first displayed OEIS count. Counts greater than two fail as well.",
+      "clause": "exact-defects",
+      "conclusion": "An array contributes once precisely when its defect count equals two and its first appearances obey the canonical rule.",
+      "definitions": "bondDefects is the cardinality of the bond filter r e.1 = t e.2. defects adds the counts over all columns and consecutive pairs.",
+      "dependencies": "The definitions betweenColumns, withinColumn, bondDefects, tailDefects and defects supply the additive exact-budget test in count.",
+      "hypotheses": "The count filter uses equality to 2 on a natural number. A defect is a monochromatic bond, and every distinct qualifying bond contributes one.",
+      "nonvacuity": "The first n = 3 source example has two horizontal defects and zero antidiagonal defects. The count condition is satisfiable in the source examples.",
+      "quantifiers": "Every array in the finite universe is tested for a total of exactly two equal-colour bonds across the complete graph.",
+      "scope_and_credit": "The exact-two condition is the A229697 NAME statement and distinguishes it from the A229588 and A229589 exactly-one-defect registrations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first occupied cell must have colour zero. A first occurrence of colour two requires prior occurrences of both zero and one, with no total-colour-use requirement.",
+      "clause": "row-major-normalization",
+      "conclusion": "Every used colour has its first occurrence after the first occurrence of all smaller colours. A trailing unused colour requires no witness.",
+      "definitions": "The count instantiates Canonical with Fin 4 × Fin n ordered by LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective, whose rank is row*n+column.",
+      "dependencies": "The canonical predicate is decidable over the finite cell and colour sets. The fixed archive Statement echo confirms the rank i*n+j for the same Lean order.",
+      "hypotheses": "The colour order is the ordinary Fin 3 order. The list of columns is used for bond counts while the cell order remains row-major for normalization.",
+      "nonvacuity": "Each of the seven archived examples has first appearances in the order 0,1,2 under row-major reading. This matches the actual source arrays.",
+      "quantifiers": "For every cell i and every colour b smaller than A i, the condition requires an earlier cell j whose colour is b.",
+      "scope_and_credit": "The source NAME supplies row-major 0..2 introduction. The fixed archive and upstream a definition preserve this convention for the cited proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the left index is 18 and the right indices run from 17 to 9. Every subsequent t shifts all ten indices by the same amount.",
+      "clause": "recurrence-range",
+      "conclusion": "The target asks for a positive proof of the displayed equality for all t, including t = 0, and allows no further hypothesis about a finite observed table.",
+      "definitions": "The left-hand sequence term is Hardin229697.count at the corresponding column number, coerced from ℕ into ℤ.",
+      "dependencies": "Only the count definitions and standard integer arithmetic are needed to state the proposition. The fixed upstream result has the same natural parameterization.",
+      "hypotheses": "The only threshold is n ≥ 18, equivalent to the original integer inequality n > 17. The count has its structural conditions built into its definition.",
+      "nonvacuity": "The quantifier domain contains zero and all later naturals, so the statement includes the first recurrence instance and arbitrary longer strips.",
+      "quantifiers": "The universal quantifier over t : ℕ corresponds bijectively to every integer n at least 18 by n = t + 18.",
+      "scope_and_credit": "OEIS A229697 FORMULA explicitly ends with for n > 17. The TrureTuring issue 31299 and registered result address that entire range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All nine previous indices are positive at the first requested index n = 18. The formula neither requires extrapolation to smaller indices nor asks for minimal order.",
+      "clause": "signed-order-nine-recurrence",
+      "conclusion": "The complete displayed equality has the same nine coefficients, signs, and lag order as OEIS FORMULA and as the frozen Lean target.",
+      "definitions": "In lag order 1 through 9 the coefficients are 27, -288, 1557, -4644, 8073, -8343, 5022, -1620, 216. Every term uses the same count function.",
+      "dependencies": "At fixed SHA 1161e97e2525bf5f234321685d4420c8c52f30a4 the theorem HardinA229697Strip.result has exactly these integer terms after identifying the count functions.",
+      "hypotheses": "Integer arithmetic is required for signed coefficients. The left-hand cast to ℤ fixes the arithmetic on the right-hand side in the intended integer domain.",
+      "nonvacuity": "The recurrence at n = 18 is a concrete equality of well-defined counts, and each larger n gives another definite instance of the same equality.",
+      "quantifiers": "For every allowed n, the equality relates the count at n to nine preceding counts, with one fixed integer coefficient for each lag.",
+      "scope_and_credit": "Hardin is credited for the empirical formula. TrureTuring supplies the full registered positive theorem. The archive separately leaves minimality and generalizations outside its settlement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e0c4a0fd006ac591197ba19249be133c35c13a13766ee21e6010b0a365fcc1a",
+  "repository": "lean4human/L4H-20261210-124508-E253-HardinA229697TwoDefectStripRecurrence",
+  "reviewer_operation": "site-review-3tCNm1eADyPiKM_nb2b2xzBAL497Z7aBg_qQCNLu2y8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A229697 entry was checked against frozen README and Target.lean. NAME fixes the four-row array, the colour alphabet, horizontal and antidiagonal graph, exact-two budget and row-major canonical ordering. OFFSET fixes positive sequence indices. FORMULA contains one empirical equality for n > 17, including its nine signed coefficients. EXAMPLE corroborates the boundary geometry and introduction order. AUTHOR supports the attribution and entry date. The six clauses cover all substantive obligations. The original entry supplies no further specific question, and the separately registered one-defect problems and archive-only minimality candidate have separate coordinates. The parent A229694 and adjacent entries are linked sources whose full statements remain to be checked when available.",
+  "source_digest": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06",
+  "target_id": "proposition"
+}
