@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with colours in $\\{0,1,2\\}$, exactly two defects on the specified bonds, and the row-major first-appearance rule below.",
+      "id": "array-domain",
+      "lean_fragment": "def Hardin229697.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index rows by $i=0,1,2,3$ and columns by $j=0,\\ldots,n-1$. The bonds join $(i,j)$ to $(i,j+1)$ for $j+1<n$, and $(i,j+1)$ to $(i+1,j)$ for $i<3$ and $j+1<n$. These are all the bonds.",
+      "id": "bond-geometry",
+      "lean_fragment": "def Hardin229697.betweenColumns : Finset (Fin 4 × Fin 4) :=\n  {(0, 0), (1, 1), (2, 2), (3, 3), (1, 0), (2, 1), (3, 2)}\n\ndef Hardin229697.withinColumn : Finset (Fin 4 × Fin 4) := ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each bond with equal endpoint colours contributes one defect.",
+      "id": "exact-defects",
+      "lean_fragment": "Hardin229697.defects Hardin229697.withinColumn Hardin229697.betweenColumns\n        (List.ofFn fun j i => A (i, j)) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the array row by row, from left to right within each row. A colour $b$ can appear in a cell only if every colour $c<b$ has already appeared in an earlier cell. Thus the colours that occur have first appearances ordered as $0,1,2$, stopping after the last colour used.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def Hardin229697.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the empirical recurrence in OEIS A229697 holds over $\\mathbb{Z}$ for every integer $n\\ge18$.",
+      "id": "recurrence-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229697.count (t + 18) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&27a(n-1)-288a(n-2)+1557a(n-3)\\\\\n&-4644a(n-4)+8073a(n-5)-8343a(n-6)\\\\\n&+5022a(n-7)-1620a(n-8)+216a(n-9).\n\\end{aligned}\n$$",
+      "id": "signed-order-nine-recurrence",
+      "lean_fragment": "    (Hardin229697.count (t + 18) : ℤ) =\n      27 * Hardin229697.count (t + 17) - 288 * Hardin229697.count (t + 16) +\n      1557 * Hardin229697.count (t + 15) - 4644 * Hardin229697.count (t + 14) +\n      8073 * Hardin229697.count (t + 13) - 8343 * Hardin229697.count (t + 12) +\n      5022 * Hardin229697.count (t + 11) - 1620 * Hardin229697.count (t + 10) +\n      216 * Hardin229697.count (t + 9)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the exact literal array count and the order-nine integer recurrence at every index at least 18. A fixed TrureTuring declaration supplies the same full recurrence.",
+      "credit": "R. H. Hardin is credited with the OEIS A229697 entry dated 27 September 2013. The source labels the recurrence empirical. TrureTuring issue 31299 and HardinA229697Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 supply the registered assertion and formal proof respectively.",
+      "motivation": "The empirical recurrence in OEIS A229697 would determine all four-row strip counts beyond the initial 17 values without direct enumeration of the larger arrays.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $4\\times n$ arrays with colours in $\\{0,1,2\\}$, exactly two defects on the specified bonds, and the row-major first-appearance rule below. Prove that the empirical recurrence in OEIS A229697 holds over $\\mathbb{Z}$ for every integer $n\\ge18$.\n\n$$\n\\begin{aligned}\na(n)={}&27a(n-1)-288a(n-2)+1557a(n-3)\\\\\n&-4644a(n-4)+8073a(n-5)-8343a(n-6)\\\\\n&+5022a(n-7)-1620a(n-8)+216a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin’s recurrence for four-row three-colour strips with two defects (OEIS A229697)"
+    },
+    "zh": {
+      "contribution": "冻结命题精确定义原数组计数并陈述所有下标不小于十八时的九阶整数递推等式。TrureTuring 固定声明覆盖同一计数的完整递推范围。",
+      "credit": "OEIS A229697 的 AUTHOR 栏署名 R. H. Hardin，条目日期为 2013 年 9 月 27 日，FORMULA 栏将递推式标为经验公式。TrureTuring 议题 31299 登记该命题，固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HardinA229697Strip.result 给出形式化证明。",
+      "motivation": "OEIS A229697 的经验递推式一旦得到证明，即可用前十七项计数确定所有更长的四行条带计数，免去逐个枚举着色。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $4\\times n$ 数组的个数。格子颜色取自 $\\{0,1,2\\}$，指定键中恰有两处缺陷，并且颜色按下述逐行次序首次出现。证明 OEIS A229697 所列的经验递推式对每个整数 $n\\ge18$ 都在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&27a(n-1)-288a(n-2)+1557a(n-3)\\\\\n&-4644a(n-4)+8073a(n-5)-8343a(n-6)\\\\\n&+5022a(n-7)-1620a(n-8)+216a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin 的四行三色条带两缺陷递推式（OEIS A229697）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124508-E253-HardinA229697TwoDefectStripRecurrence",
+  "review_scope": {
+    "boundary_cases": "The source has no bonds along a single column or across the ends. The first recurrence instance n = 18 uses indices 17 through 9. Lean totalizes count at zero without using that value in the recurrence.",
+    "correspondence": {
+      "conclusion": "The Lean equality in ℤ has coefficients 27, -288, 1557, -4644, 8073, -8343, 5022, -1620, 216 on the same count at consecutive lags 1 through 9.",
+      "correspondence": "A bijection n = t + 18 identifies the original integer range with the Lean natural parameter. Both translations and frozen README use the exact same definitions and coefficients, as checked against Target.lean and the fixed declaration.",
+      "definitions": "The frozen count enumerates functions Fin 4 × Fin n → Fin 3. Seven row pairs on adjacent columns and an empty within-column set specify the HA graph. Canonical uses row-major rank i*n+j.",
+      "hypotheses": "Exactly two monochromatic bonds and ordered first appearances of all used colours define the accepted arrays. The recurrence is required for integers n ≥ 18. No extra restriction is present.",
+      "reviewer": "site-review-3tCNm1eADyPiKM_nb2b2xzBAL497Z7aBg_qQCNLu2y8",
+      "scope": "This covers the complete empirical recurrence in A229697 for four rows and two defects. The archive identifies other widths, defect budgets, minimality and infinite-volume questions separately.",
+      "source_statement": "OEIS A229697 NAME (archived HTML line 131), OFFSET (lines 181–184), and FORMULA (lines 238–241) together define the counted arrays and assert the empirical order-nine recurrence for n > 17."
+    },
+    "dependencies": "The target uses Mathlib finite sets, finite functions, lists, lifted linear order and integer arithmetic. Its statement has no dependency on the solution. The fixed proof uses the upstream a definition and result theorem.",
+    "domains": "The cells have four rows and n columns, colours in Fin 3, and a natural cardinality. The equality is interpreted over integers. The source sequence starts at positive n.",
+    "nonvacuity": "The source lists seven n = 3 examples whose HA defects total two and whose first appearances are 0,1,2. The recurrence domain includes t = 0 as well as every later natural.",
+    "preparer": "site-publication-068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
+    "reviewer": "site-review-3tCNm1eADyPiKM_nb2b2xzBAL497Z7aBg_qQCNLu2y8",
+    "source_sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06",
+    "target_digest": "ab3412391545a81503542cb85352fd9a5c171f6c2a4649432b43dfb9e8d6316c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229697, FORMULA, the single line beginning “Empirical” and ending “for n > 17.” The sequence is defined in NAME and starts at index 1 (OFFSET).",
+    "path": "README.md",
+    "prior_credit": "OEIS credits the entry to R. H. Hardin and labels the recurrence empirical. The TrureTuring team proved it for the literal row-major count and every n ≥ 18 in D5.S3.StatisticalMechanics.Potts.StripDefectsTwo.HardinA229697Strip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "068d451d6fa2bf25da6ac6d02a314aa116a4aae6",
+    "sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06"
+  },
+  "source_digest": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06",
+  "sources": {
+    "README.md": {
+      "sha256": "5a7d75591d0e3adf692907de9e40ebbef0cad366617b7e4b5819f75e431e7d06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The only bonds join two consecutive columns. The pairs list the row in\nthe left column first, then the row in the right column. -/\ndef Hardin229697.betweenColumns : Finset (Fin 4 × Fin 4) :=\n  {(0, 0), (1, 1), (2, 2), (3, 3), (1, 0), (2, 1), (3, 2)}\n\ndef Hardin229697.withinColumn : Finset (Fin 4 × Fin 4) := ∅\n\n/-- A bond is a defect exactly when both colours agree. -/\ndef Hardin229697.bondDefects {q k : ℕ} (bonds : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (bonds.filter fun e => r e.1 = t e.2).card\n\ndef Hardin229697.tailDefects {q k : ℕ} (withinBonds acrossBonds : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      Hardin229697.bondDefects acrossBonds r t + Hardin229697.bondDefects withinBonds t t +\n        Hardin229697.tailDefects withinBonds acrossBonds t ts\n\ndef Hardin229697.defects {q k : ℕ} (withinBonds acrossBonds : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs =>\n      Hardin229697.bondDefects withinBonds r r + Hardin229697.tailDefects withinBonds acrossBonds r rs\n\n/-- Each colour smaller than the colour at a cell must have appeared earlier. -/\ndef Hardin229697.Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n/-- The count uses row-major order for first appearances and a column list for bonds. -/\ndef Hardin229697.count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @Hardin229697.Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by\n      unfold Hardin229697.Canonical\n      infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    Hardin229697.defects Hardin229697.withinColumn Hardin229697.betweenColumns\n        (List.ofFn fun j i => A (i, j)) = 2 ∧\n      (@Hardin229697.Canonical (Fin 4 × Fin n)\n        (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The formula starts at column count 18. The integer signs are literal. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229697.count (t + 18) : ℤ) =\n      27 * Hardin229697.count (t + 17) - 288 * Hardin229697.count (t + 16) +\n      1557 * Hardin229697.count (t + 15) - 4644 * Hardin229697.count (t + 14) +\n      8073 * Hardin229697.count (t + 13) - 8343 * Hardin229697.count (t + 12) +\n      5022 * Hardin229697.count (t + 11) - 1620 * Hardin229697.count (t + 10) +\n      216 * Hardin229697.count (t + 9)\n",
+    "state": "preparing",
+    "target_digest": "ab3412391545a81503542cb85352fd9a5c171f6c2a4649432b43dfb9e8d6316c"
+  },
+  "target_id": "proposition"
+}
