@@ -53,7 +53,7 @@ private theorem hardin229697_count_eq (n : ℕ) :
   apply Finset.ext
   intro A
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, hardin229697_defects_eq,
-    Hardin229697.Canonical, HardinA233177Canonical.Canonical]
+    Hardin229697.Canonical, HardinA233177Canonical.Canonical, Set.mem_setOf_eq]
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
